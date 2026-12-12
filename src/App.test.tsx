@@ -61,4 +61,12 @@ describe('App', () => {
     const etichette = [...container.querySelectorAll('[data-i]')].map((elemento) => elemento.getAttribute('data-i'))
     expect(etichette).toEqual(['a.logo', 'p.kicker', 'h1 · Anton · 120px', 'p.ruolo', 'a.btn', 'a.btn'])
   })
+
+  it('con "riduci movimento" la pagina compare già finita', () => {
+    vi.useFakeTimers()
+    simulaRiduciMovimento(true)
+    const { container } = render(<App />)
+    expect(container.firstElementChild).toHaveClass('fase-2')
+    expect(vi.getTimerCount()).toBe(0)
+  })
 })
