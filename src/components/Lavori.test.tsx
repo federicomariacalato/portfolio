@@ -27,6 +27,18 @@ describe('Lavori', () => {
     expect(screen.getByRole('link', { name: `Codice di ${progetto.nome}` })).toHaveAttribute('href', progetto.codice)
   })
 
+  it('al passaggio sposta numero e nome senza cambiare l\'impaginazione della riga', () => {
+    render(<Lavori />)
+    for (const riga of screen.getAllByRole('listitem')) {
+      expect(riga.className).not.toMatch(/(hover|focus-within):p/)
+      const nome = within(riga).getByRole('heading', { level: 3 })
+      expect(nome.className).not.toContain('translate')
+      for (const spostato of [nome.firstElementChild, riga.firstElementChild]) {
+        expect(spostato).toHaveClass('inline-block', 'group-hover:translate-x-4', 'group-focus-within:translate-x-4')
+      }
+    }
+  })
+
   it('rende cliccabile tutta la riga senza annidare un link nell\'altro', () => {
     const { container } = render(<Lavori />)
     expect(container.querySelector('a a')).toBeNull()

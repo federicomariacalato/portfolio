@@ -127,13 +127,13 @@ export default function Lavori() {
               }}
               onPointerMove={(evento) => muovi(evento, progetto)}
               onFocus={(evento) => affianca(evento, progetto)}
-              className="group relative flex flex-wrap items-baseline gap-x-6 gap-y-3 border-t border-linea py-7 focus-within:pl-4 hover:pl-4 motion-safe:transition-[padding] motion-safe:duration-300"
+              className="group relative flex flex-wrap items-baseline gap-x-6 gap-y-3 border-t border-linea py-7"
             >
-              <span aria-hidden="true" className="font-mono text-base text-accento">
+              <span aria-hidden="true" className="inline-block font-mono text-base text-accento transition-[translate] duration-300 group-focus-within:translate-x-4 group-hover:translate-x-4 motion-reduce:transition-none">
                 {progetto.numero}
               </span>
               <h3 className="grande flex-[1_1_400px] font-poster text-[clamp(48px,8vw,104px)] leading-[0.95] uppercase">
-                <span className="transition-colors duration-200 group-focus-within:text-accento group-hover:text-accento motion-reduce:transition-none">
+                <span className="inline-block transition-[color,translate] duration-200 group-focus-within:translate-x-4 group-focus-within:text-accento group-hover:translate-x-4 group-hover:text-accento motion-reduce:transition-none">
                   {progetto.nome}
                 </span>
               </h3>
