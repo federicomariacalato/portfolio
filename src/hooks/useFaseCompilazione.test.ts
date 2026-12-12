@@ -31,8 +31,16 @@ describe('useFaseCompilazione', () => {
     expect(result.current).toBe(2)
   })
 
-  it('dura in tutto meno di 2,6 secondi', () => {
-    expect(durataFase[0] + durataFase[1]).toBeLessThanOrEqual(2600)
+  it('arriva alla pagina finita entro 2,6 secondi', () => {
+    simulaRiduciMovimento(false)
+    const { result } = renderHook(() => useFaseCompilazione())
+    let trascorsi = 0
+    while (result.current !== 2 && trascorsi < 5000) {
+      act(() => vi.advanceTimersByTime(100))
+      trascorsi += 100
+    }
+    expect(result.current).toBe(2)
+    expect(trascorsi).toBeLessThanOrEqual(2600)
   })
 
   it.each([
