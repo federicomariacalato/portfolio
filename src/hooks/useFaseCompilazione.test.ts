@@ -1,7 +1,7 @@
 import { act, fireEvent, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { simulaRiduciMovimento } from '../test/matchMedia.ts'
-import { chiaveCompilazione, durataFase, useFaseCompilazione } from './useFaseCompilazione.ts'
+import { chiaveCompilazione, durataFase, eventiSalto, useFaseCompilazione } from './useFaseCompilazione.ts'
 
 beforeEach(() => {
   window.sessionStorage.clear()
@@ -104,5 +104,18 @@ describe('useFaseCompilazione', () => {
     act(() => vi.advanceTimersByTime(durataFase[0]))
     act(() => vi.advanceTimersByTime(durataFase[1]))
     expect(result.current).toBe(2)
+  })
+
+  it('allo smontaggio toglie il timer e tutti gli ascoltatori', () => {
+    simulaRiduciMovimento(false)
+    const { unmount } = renderHook(() => useFaseCompilazione())
+    expect(vi.getTimerCount()).toBe(1)
+    const togli = vi.spyOn(window, 'removeEventListener')
+    unmount()
+    expect(vi.getTimerCount()).toBe(0)
+    const tolti = togli.mock.calls.map(([evento]) => evento)
+    for (const evento of eventiSalto) {
+      expect(tolti).toContain(evento)
+    }
   })
 })
