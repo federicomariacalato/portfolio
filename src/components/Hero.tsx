@@ -9,29 +9,31 @@ export default function Hero() {
     >
       <SfondoGriglia />
       <div className="relative flex flex-col items-center">
-        <p className="mb-[18px] font-mono text-sm text-accento">
+        <p data-i="p.kicker" className="mb-[18px] font-mono text-sm text-accento">
           <span aria-hidden="true">&gt; </span>
           aperto a nuove opportunità
           <span aria-hidden="true" className="animate-lampeggia motion-reduce:animate-none">
             _
           </span>
         </p>
-        <h1 id="titolo-hero" className="font-poster text-[clamp(56px,9vw,120px)] leading-[0.92] uppercase">
+        <h1 id="titolo-hero" data-i="h1 · Anton · 120px" className="font-poster text-[clamp(56px,9vw,120px)] leading-[0.92] uppercase">
           Federico Maria Calato
         </h1>
-        <p className="mt-[22px] font-mono text-[15px] tracking-[0.3em] text-tenue uppercase">
+        <p data-i="p.ruolo" className="mt-[22px] font-mono text-[15px] tracking-[0.3em] text-tenue uppercase">
           Junior developer · Palermo
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <a
             href="/cv-federico-calato.pdf"
             download
+            data-i="a.btn"
             className="bg-accento px-6 py-[15px] font-medium text-fondo transition-colors hover:bg-testo motion-reduce:transition-none"
           >
             Scarica il CV
           </a>
           <a
             href="#progetti"
+            data-i="a.btn"
             className="border border-bordo px-6 py-[15px] font-medium transition-colors hover:border-accento hover:text-accento motion-reduce:transition-none"
           >
             Guarda i progetti <span aria-hidden="true">↓</span>

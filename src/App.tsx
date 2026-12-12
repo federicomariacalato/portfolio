@@ -1,12 +1,15 @@
 import Footer from './components/Footer.tsx'
 import Hero from './components/Hero.tsx'
 import Nav from './components/Nav.tsx'
+import { useFaseCompilazione } from './hooks/useFaseCompilazione.ts'
 
 const sezioneVuota = 'mx-auto min-h-[60vh] max-w-pagina border-t border-linea px-5 sm:px-7'
 
 export default function App() {
+  const fase = useFaseCompilazione()
+
   return (
-    <>
+    <div className={`pagina min-h-screen fase-${fase}`}>
       <Nav />
       <main>
         <Hero />
@@ -16,6 +19,6 @@ export default function App() {
         <section id="contatti" aria-label="Contatti" className={sezioneVuota} />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

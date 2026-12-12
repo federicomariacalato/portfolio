@@ -10,6 +10,7 @@ export default function Nav() {
         <a
           href="#top"
           aria-label="Federico Maria Calato, torna all'inizio"
+          data-i="a.logo"
           className="-my-1.5 inline-block py-1.5 text-[17px] font-medium transition-colors hover:text-accento motion-reduce:transition-none sm:text-lg"
         >
           FedericoMariaCalato<span aria-hidden="true" className="text-accento">._</span>
