@@ -39,6 +39,10 @@ describe('barra dello stack', () => {
     expect(blocco('@media (hover: hover)')).toMatch(/\.barra-stack:hover \.nastro-stack\s*\{\s*animation-play-state: paused;/)
   })
 
+  it('disegna il contorno del focus all\'interno, dove la sfumatura non lo taglia', () => {
+    expect(blocco('.barra-stack:focus-visible {')).toContain('outline-offset: -2px')
+  })
+
   it('sfuma ai bordi', () => {
     const regole = blocco('.barra-stack {')
     expect(regole).toContain('mask-image: var(--sfuma)')
