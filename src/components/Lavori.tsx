@@ -73,10 +73,23 @@ export default function Lavori() {
 
   useEffect(() => {
     if (!anteprima) return
-    void caricaAnteprima()
-    for (const progetto of progetti) {
-      new Image().src = progetto.screenshot
+    const precarica = () => {
+      void caricaAnteprima()
+      for (const progetto of progetti) {
+        new Image().src = progetto.screenshot
+      }
     }
+    if (typeof IntersectionObserver === 'undefined') {
+      precarica()
+      return
+    }
+    const osservatore = new IntersectionObserver((voci) => {
+      if (!voci.some((voce) => voce.isIntersecting)) return
+      precarica()
+      osservatore.disconnect()
+    })
+    osservatore.observe(sezione.current!)
+    return () => osservatore.disconnect()
   }, [anteprima])
 
   useEffect(() => {

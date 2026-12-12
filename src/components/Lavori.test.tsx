@@ -104,6 +104,37 @@ describe('anteprima che segue il cursore', () => {
     expect(anteprima(container)).toBeNull()
   })
 
+  it('precarica solo quando la sezione entra nello schermo', () => {
+    simulaMedia({ cursore: true })
+    const caricate: string[] = []
+    vi.stubGlobal(
+      'Image',
+      class {
+        set src(indirizzo: string) {
+          caricate.push(indirizzo)
+        }
+      },
+    )
+    let avvisa: (visibile: boolean) => void = () => {}
+    const stacca = vi.fn()
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(richiamo: (voci: { isIntersecting: boolean }[]) => void) {
+          avvisa = (visibile) => richiamo([{ isIntersecting: visibile }])
+        }
+        observe() {}
+        disconnect = stacca
+      },
+    )
+    render(<Lavori />)
+    avvisa(false)
+    expect(caricate).toHaveLength(0)
+    avvisa(true)
+    expect(caricate).toHaveLength(progetti.length)
+    expect(stacca).toHaveBeenCalled()
+  })
+
   it.each([
     { cursore: true, quante: progetti.length },
     { cursore: false, quante: 0 },
