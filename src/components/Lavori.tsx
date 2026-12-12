@@ -14,6 +14,7 @@ export default function Lavori() {
   const sezione = useRef<HTMLElement>(null)
   const cursore = useRef<{ x: number; y: number } | null>(null)
   const daTastiera = useRef(false)
+  const attesa = useRef(0)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
@@ -31,6 +32,7 @@ export default function Lavori() {
   }
 
   function lascia() {
+    cancelAnimationFrame(attesa.current)
     cursore.current = null
     setAttivo(null)
   }
@@ -41,21 +43,26 @@ export default function Lavori() {
 
   function muovi(evento: PointerEvent, progetto: Progetto) {
     daTastiera.current = false
+    cancelAnimationFrame(attesa.current)
     punta(evento, progetto)
   }
 
-  function affianca(evento: FocusEvent<HTMLLIElement>, progetto: Progetto, sopra: boolean) {
+  function affianca(evento: FocusEvent<HTMLLIElement>, progetto: Progetto) {
     if (!evento.target.matches(':focus-visible')) return
-    const punto = posizioneAccanto(
-      evento.currentTarget.getBoundingClientRect(),
-      sezione.current!.getBoundingClientRect(),
-      sopra,
-    )
+    const riga = evento.currentTarget
     daTastiera.current = true
     cursore.current = null
-    x.set(punto.x)
-    y.set(punto.y)
-    setAttivo(progetto)
+    cancelAnimationFrame(attesa.current)
+    attesa.current = requestAnimationFrame(() => {
+      const punto = posizioneAccanto(
+        riga.getBoundingClientRect(),
+        sezione.current!.getBoundingClientRect(),
+        window.innerHeight,
+      )
+      x.set(punto.x)
+      y.set(punto.y)
+      setAttivo(progetto)
+    })
   }
 
   function esce(evento: FocusEvent) {
@@ -65,6 +72,8 @@ export default function Lavori() {
   function premi(evento: KeyboardEvent) {
     if (evento.key === 'Escape') lascia()
   }
+
+  useEffect(() => () => cancelAnimationFrame(attesa.current), [])
 
   useEffect(() => {
     if (!anteprima) return
@@ -109,7 +118,7 @@ export default function Lavori() {
           )}
         </div>
         <ul>
-          {progetti.map((progetto, indice) => (
+          {progetti.map((progetto) => (
             <li
               key={progetto.id}
               data-i={`a.progetto · ${progetto.id}`}
@@ -117,7 +126,7 @@ export default function Lavori() {
                 if (!daTastiera.current) punta(evento, progetto)
               }}
               onPointerMove={(evento) => muovi(evento, progetto)}
-              onFocus={(evento) => affianca(evento, progetto, indice >= progetti.length / 2)}
+              onFocus={(evento) => affianca(evento, progetto)}
               className="group relative flex flex-wrap items-baseline gap-x-6 gap-y-3 border-t border-linea py-7 focus-within:pl-4 hover:pl-4 motion-safe:transition-[padding] motion-safe:duration-300"
             >
               <span aria-hidden="true" className="font-mono text-base text-accento">

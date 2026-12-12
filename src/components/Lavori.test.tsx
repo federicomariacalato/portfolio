@@ -136,7 +136,11 @@ describe('anteprima con la tastiera', () => {
   })
 
   const anteprima = (container: HTMLElement) => container.querySelector('img.anteprima-cursore')
-  const caricata = () => act(async () => void (await vi.dynamicImportSettled()))
+  const caricata = () =>
+    act(async () => {
+      await new Promise((fatto) => requestAnimationFrame(fatto))
+      await vi.dynamicImportSettled()
+    })
   const porta = (nome: string) => act(() => screen.getByRole('link', { name: nome }).focus())
 
   it('compare quando il focus entra in una riga e la segue', async () => {
@@ -146,6 +150,7 @@ describe('anteprima con la tastiera', () => {
     await caricata()
     expect(anteprima(container)).toHaveAttribute('src', progetti[0].screenshot)
     porta('Codice di DejaBug')
+    await caricata()
     expect(anteprima(container)).toHaveAttribute('src', progetti[1].screenshot)
   })
 

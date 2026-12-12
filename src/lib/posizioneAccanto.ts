@@ -7,10 +7,14 @@ interface Riquadro {
   right: number
 }
 
-export function posizioneAccanto(riga: Riquadro, sezione: Riquadro, sopra: boolean) {
-  const mezzaAltezza = anteprima.altezza / 2 + anteprima.distanza
+export function posizioneAccanto(riga: Riquadro, sezione: Riquadro, altezzaFinestra: number) {
+  const mezza = anteprima.altezza / 2
+  const sopra = riga.bottom + anteprima.altezza + anteprima.distanza > altezzaFinestra
+  const centro = sopra ? riga.top - anteprima.distanza - mezza : riga.bottom + anteprima.distanza + mezza
+  const minimo = anteprima.distanza + mezza
+  const massimo = altezzaFinestra - anteprima.distanza - mezza
   return {
     x: riga.right - sezione.left - anteprima.larghezza / 2,
-    y: (sopra ? riga.top - mezzaAltezza : riga.bottom + mezzaAltezza) - sezione.top,
+    y: Math.max(minimo, Math.min(massimo, centro)) - sezione.top,
   }
 }
