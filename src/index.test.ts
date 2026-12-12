@@ -82,6 +82,12 @@ describe('etichette della fase di layout', () => {
 
 const filePubblici = Object.keys(import.meta.glob('../public/*.{svg,png,pdf,txt}'))
 
+describe('etichette della compilazione', () => {
+  it('non entrano nel nome letto dai lettori di schermo', () => {
+    expect(css).toContain("content: attr(data-i) / '';")
+  })
+})
+
 describe('index.html', () => {
   it('ha il titolo, la descrizione e i tag per l’anteprima del link', () => {
     expect(html).toContain('<title>Federico Maria Calato · Junior Developer a Palermo</title>')

@@ -196,6 +196,7 @@
 
 .fase-1 [data-i]::after {
   content: attr(data-i);
+  content: attr(data-i) / '';
   position: absolute;
   top: -24px;
   left: 0;
