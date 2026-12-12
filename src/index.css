@@ -128,10 +128,18 @@
   opacity: 0;
 }
 
+.fase-0 :focus-visible {
+  outline-color: #000;
+}
+
 .fase-1 [data-i] {
   position: relative;
   outline: 1px dashed var(--color-bozza);
   outline-offset: 3px;
+}
+
+.fase-1 [data-i]:focus-visible {
+  outline: 2px solid var(--color-accento);
 }
 
 .fase-1 [data-i]::after {

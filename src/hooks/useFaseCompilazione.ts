@@ -7,7 +7,7 @@ export const durataFase = { 0: 700, 1: 1900 } as const
 
 export const chiaveCompilazione = 'compilazione-vista'
 
-const eventiSalto = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const
+export const eventiSalto = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'focusin'] as const
 
 function giaVista() {
   try {

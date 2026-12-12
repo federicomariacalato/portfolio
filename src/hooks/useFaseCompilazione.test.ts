@@ -40,6 +40,7 @@ describe('useFaseCompilazione', () => {
     ['un tasto', () => fireEvent.keyDown(window, { key: 'Escape' })],
     ['la rotella', () => fireEvent.wheel(window)],
     ['un trascinamento su touch', () => fireEvent.touchMove(window)],
+    ['il focus che entra nella pagina', () => fireEvent.focusIn(document.body)],
   ])('si salta con %s', (_nome, azione) => {
     simulaRiduciMovimento(false)
     const { result } = renderHook(() => useFaseCompilazione())
