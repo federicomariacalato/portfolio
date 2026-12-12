@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import css from './index.css?raw'
 
-function blocco(intestazione: string) {
-  const inizio = css.indexOf(intestazione)
-  expect(inizio).toBeGreaterThan(-1)
-  const apertura = css.indexOf('{', inizio)
+function chiudi(apertura: number) {
   let profondita = 0
   for (let i = apertura; i < css.length; i++) {
     if (css[i] === '{') profondita++
@@ -14,13 +11,29 @@ function blocco(intestazione: string) {
   return ''
 }
 
+function blocco(intestazione: string) {
+  const inizio = css.indexOf(intestazione)
+  expect(inizio).toBeGreaterThan(-1)
+  return chiudi(css.indexOf('{', inizio))
+}
+
+function bloccoCheContiene(intestazione: string, indizio: string) {
+  const blocchi = []
+  for (let inizio = css.indexOf(intestazione); inizio > -1; inizio = css.indexOf(intestazione, inizio + 1)) {
+    blocchi.push(chiudi(css.indexOf('{', inizio)))
+  }
+  const trovati = blocchi.filter((testo) => testo.includes(indizio))
+  expect(trovati, `un solo blocco "${intestazione}" con "${indizio}"`).toHaveLength(1)
+  return trovati[0]
+}
+
 describe('regole CSS per "riduci movimento"', () => {
   it('lo scroll morbido vale solo senza "riduci movimento"', () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{\s*html\s*\{\s*scroll-behavior: smooth;/)
   })
 
   it('spegne le dissolvenze della compilazione', () => {
-    const regole = blocco('\n@media (prefers-reduced-motion: reduce)')
+    const regole = bloccoCheContiene('@media (prefers-reduced-motion: reduce)', '.pagina .grande')
     for (const selettore of ['.pagina', '.deco', '.pagina h1', '.pagina .grande']) {
       expect(regole).toContain(selettore)
     }
@@ -53,7 +66,7 @@ describe('barra dello stack', () => {
   })
 
   it('con "riduci movimento" è ferma, si scorre a mano e non mostra la copia', () => {
-    const regole = blocco('  @media (prefers-reduced-motion: reduce)')
+    const regole = bloccoCheContiene('@media (prefers-reduced-motion: reduce)', '.nastro-stack')
     expect(regole).toMatch(/\.barra-stack\s*\{\s*overflow-x: auto;/)
     expect(regole).toMatch(/\.nastro-stack\s*\{\s*animation: none;/)
     expect(regole).toMatch(/\.nastro-stack > \[aria-hidden='true'\]\s*\{\s*display: none;/)
