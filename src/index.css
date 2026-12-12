@@ -75,6 +75,52 @@
   .griglia-luce[data-accesa] {
     opacity: 1;
   }
+
+  .barra-stack {
+    --sfuma: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    overflow: hidden;
+    -webkit-mask-image: var(--sfuma);
+    mask-image: var(--sfuma);
+  }
+
+  .barra-stack:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .nastro-stack {
+    animation: scorri-stack 45s linear infinite;
+  }
+
+  .barra-stack:focus-within .nastro-stack {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .barra-stack:hover .nastro-stack {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .barra-stack {
+      overflow-x: auto;
+    }
+
+    .nastro-stack {
+      animation: none;
+      padding-inline: 8%;
+    }
+
+    .nastro-stack > [aria-hidden='true'] {
+      display: none;
+    }
+  }
+}
+
+@keyframes scorri-stack {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .pagina {

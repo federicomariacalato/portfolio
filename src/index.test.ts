@@ -20,11 +20,36 @@ describe('regole CSS per "riduci movimento"', () => {
   })
 
   it('spegne le dissolvenze della compilazione', () => {
-    const regole = blocco('@media (prefers-reduced-motion: reduce)')
+    const regole = blocco('\n@media (prefers-reduced-motion: reduce)')
     for (const selettore of ['.pagina', '.deco', '.pagina h1', '.pagina .grande']) {
       expect(regole).toContain(selettore)
     }
     expect(regole).toContain('transition: none')
+  })
+})
+
+describe('barra dello stack', () => {
+  it('scorre di mezzo nastro, cioè di una lista, in 45 secondi', () => {
+    expect(blocco('.nastro-stack {')).toContain('animation: scorri-stack 45s linear infinite')
+    expect(blocco('@keyframes scorri-stack')).toContain('transform: translateX(-50%)')
+  })
+
+  it('si ferma al focus e, con il mouse, al passaggio', () => {
+    expect(blocco('.barra-stack:focus-within .nastro-stack')).toContain('animation-play-state: paused')
+    expect(blocco('@media (hover: hover)')).toMatch(/\.barra-stack:hover \.nastro-stack\s*\{\s*animation-play-state: paused;/)
+  })
+
+  it('sfuma ai bordi', () => {
+    const regole = blocco('.barra-stack {')
+    expect(regole).toContain('mask-image: var(--sfuma)')
+    expect(regole).toContain('linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)')
+  })
+
+  it('con "riduci movimento" è ferma, si scorre a mano e non mostra la copia', () => {
+    const regole = blocco('  @media (prefers-reduced-motion: reduce)')
+    expect(regole).toMatch(/\.barra-stack\s*\{\s*overflow-x: auto;/)
+    expect(regole).toMatch(/\.nastro-stack\s*\{\s*animation: none;/)
+    expect(regole).toMatch(/\.nastro-stack > \[aria-hidden='true'\]\s*\{\s*display: none;/)
   })
 })
 

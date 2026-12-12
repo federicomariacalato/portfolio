@@ -9,11 +9,11 @@ describe('BarraStack', () => {
     expect(screen.getByRole('region', { name: 'Stack tecnologico' })).toHaveAttribute('id', 'stack')
   })
 
-  it('legge le tecnologie una volta sola, in una lista con la didascalia come nome', () => {
+  it('legge le tecnologie una volta sola, in un gruppo con la didascalia come nome', () => {
     render(<BarraStack />)
-    const liste = screen.getAllByRole('list')
+    const gruppo = screen.getByRole('group', { name: 'stack · quello che uso ogni giorno' })
+    const liste = within(gruppo).getAllByRole('list')
     expect(liste).toHaveLength(1)
-    expect(liste[0]).toHaveAccessibleName('stack · quello che uso ogni giorno')
     const voci = within(liste[0]).getAllByRole('listitem')
     expect(voci.map((voce) => voce.textContent)).toEqual(stack.map((tecnologia) => tecnologia.nome))
   })
@@ -34,6 +34,14 @@ describe('BarraStack', () => {
       expect(logo).toHaveAttribute('aria-hidden', 'true')
       expect(logo.querySelector('path')).toHaveAttribute('fill', 'none')
     }
+  })
+
+  it('la barra si raggiunge con la tastiera, così il focus la ferma', () => {
+    render(<BarraStack />)
+    const gruppo = screen.getByRole('group')
+    expect(gruppo).toHaveAttribute('tabindex', '0')
+    expect(gruppo).toHaveClass('barra-stack')
+    expect(gruppo.firstElementChild).toHaveClass('nastro-stack')
   })
 
   it('la barra è una decorazione e la didascalia ha la sua etichetta di layout', () => {

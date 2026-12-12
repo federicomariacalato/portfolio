@@ -2,11 +2,7 @@ import { stack } from '../data/stack.ts'
 
 function Lista({ copia = false }: { copia?: boolean }) {
   return (
-    <ul
-      aria-labelledby={copia ? undefined : 'didascalia-stack'}
-      aria-hidden={copia || undefined}
-      className="flex shrink-0 items-center"
-    >
+    <ul aria-hidden={copia || undefined} className="flex shrink-0 items-center">
       {stack.map((tecnologia) => (
         <li key={tecnologia.nome} className="flex shrink-0 items-center">
           <span className="flex flex-col items-center gap-2.5 px-9">
@@ -33,8 +29,8 @@ export default function BarraStack() {
         <span aria-hidden="true">// </span>
         stack · quello che uso ogni giorno
       </p>
-      <div className="deco overflow-hidden">
-        <div className="flex w-max">
+      <div role="group" aria-labelledby="didascalia-stack" tabIndex={0} className="deco barra-stack">
+        <div className="nastro-stack flex w-max">
           <Lista />
           <Lista copia />
         </div>
