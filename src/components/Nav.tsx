@@ -10,7 +10,7 @@ export default function Nav() {
         <a
           href="#top"
           aria-label="Federico Maria Calato, torna all'inizio"
-          className="text-[17px] font-medium transition-colors hover:text-accento motion-reduce:transition-none sm:text-lg"
+          className="-my-1.5 inline-block py-1.5 text-[17px] font-medium transition-colors hover:text-accento motion-reduce:transition-none sm:text-lg"
         >
           FedericoMariaCalato<span aria-hidden="true" className="text-accento">._</span>
         </a>
@@ -19,7 +19,7 @@ export default function Nav() {
             <li key={voce.ancora}>
               <a
                 href={voce.ancora}
-                className="transition-colors hover:text-accento motion-reduce:transition-none"
+                className="-my-1.5 inline-block py-1.5 transition-colors hover:text-accento motion-reduce:transition-none"
               >
                 <span aria-hidden="true" className="text-tenue">
                   <span className="hidden sm:inline">// </span>
