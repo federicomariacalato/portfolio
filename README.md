@@ -6,11 +6,12 @@ Built to practise a small, fast, accessible front end with a strong visual ident
 
 **Live demo:** coming soon.
 
-> Work in progress: the layout, theme and navigation are in place; the hero, stack bar, projects, timeline and contacts are being added section by section.
+> Work in progress: the hero, stack bar and projects are in place; the timeline and contacts are still to come.
 
 ## Features
 
 - **One page, anchored sections:** the navigation scrolls smoothly to projects, timeline and contacts with plain CSS (`scroll-behavior` and `scroll-margin-top`), no JavaScript.
+- **Projects with a live preview:** on a wide screen with a mouse, the screenshot of a project follows the cursor and tilts with its speed; on touch screens, narrow screens and with reduced motion the screenshots sit under each project. Keyboard focus shows the preview next to the row, and Escape closes it.
 - **Reduced motion respected:** smooth scrolling and transitions turn off when the visitor asks the system for reduced motion.
 - **Mobile first:** designed from 375px up; on small screens the navigation wraps onto two lines instead of overflowing.
 - **Self-hosted fonts:** Anton, Inter and JetBrains Mono come from Fontsource and are served with the site, so there are no requests to third-party font servers.
@@ -22,6 +23,7 @@ Built to practise a small, fast, accessible front end with a strong visual ident
 - Vite for the dev server and the build
 - Tailwind CSS v4 for styling, with the theme colours and fonts as tokens in `src/index.css`
 - Fontsource for the fonts
+- Motion for the cursor preview, loaded only on devices that show it
 - Vitest and Testing Library for the tests
 - ESLint for linting
 - Vercel for hosting
@@ -45,16 +47,20 @@ npm run build
 
 - **Vite and React instead of a static site generator.** It is the stack I use every day. A single page does not need routing, and the meta tags live in `index.html`; the cost is that the content is rendered by JavaScript.
 - **ESLint instead of oxlint.** The current Vite template ships oxlint, but I standardised on ESLint across my projects. `typescript-eslint` needs the JavaScript API of TypeScript, so TypeScript is pinned to 6.x.
+- **Motion only where it pays off.** The preview needs springs and velocity, so it uses Motion, split into its own chunk that phones never download. Everything else is plain CSS.
 - **CSS for scrolling, not a library.** Smooth scrolling to anchors needs two CSS properties and a media query, so there is no extra JavaScript to ship.
 
 ## Project structure
 
 ```text
 src/
-├─ components/   one component per file (Nav, Footer, …)
-├─ data/         static content (navigation, later projects, stack, timeline)
+├─ components/   one component per file (Nav, Hero, Lavori, …)
+├─ data/         static content (navigation, projects, stack)
 ├─ test/         test setup
 ├─ App.tsx       the page and its sections
+├─ assets/       project screenshots in WebP
+├─ hooks/        intro phase, media queries
+├─ lib/          pure logic, with tests next to it
 ├─ fonts.ts      font imports
 └─ index.css     Tailwind and theme tokens
 ```
