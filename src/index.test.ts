@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import css from './index.css?raw'
 
-function bloccoRiduciMovimento() {
-  const inizio = css.indexOf('@media (prefers-reduced-motion: reduce)')
+function blocco(intestazione: string) {
+  const inizio = css.indexOf(intestazione)
   expect(inizio).toBeGreaterThan(-1)
   const apertura = css.indexOf('{', inizio)
   let profondita = 0
@@ -20,10 +20,16 @@ describe('regole CSS per "riduci movimento"', () => {
   })
 
   it('spegne le dissolvenze della compilazione', () => {
-    const blocco = bloccoRiduciMovimento()
+    const regole = blocco('@media (prefers-reduced-motion: reduce)')
     for (const selettore of ['.pagina', '.deco', '.pagina h1', '.pagina .grande']) {
-      expect(blocco).toContain(selettore)
+      expect(regole).toContain(selettore)
     }
-    expect(blocco).toContain('transition: none')
+    expect(regole).toContain('transition: none')
+  })
+})
+
+describe('etichette della fase di layout', () => {
+  it('non ereditano il contorno dei titoli', () => {
+    expect(blocco('.fase-1 [data-i]::after {')).toContain('-webkit-text-stroke: 0')
   })
 })

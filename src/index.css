@@ -152,6 +152,7 @@
   font: 500 11px/1.4 var(--font-mono);
   letter-spacing: 0;
   text-transform: none;
+  -webkit-text-stroke: 0;
   white-space: nowrap;
   color: var(--color-bozza-testo);
   background-color: var(--color-bozza);
