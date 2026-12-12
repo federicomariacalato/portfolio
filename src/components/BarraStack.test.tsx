@@ -38,7 +38,9 @@ describe('BarraStack', () => {
 
   it('legge la didascalia una volta sola, come nome del gruppo', () => {
     const { container } = render(<BarraStack />)
-    expect(container.querySelector('#didascalia-stack')).toHaveAttribute('aria-hidden', 'true')
+    const didascalia = container.querySelector('#didascalia-stack')!
+    expect(didascalia.textContent).toBe('stack · quello che uso ogni giorno')
+    expect(didascalia.closest('p')).toHaveAttribute('aria-hidden', 'true')
     expect(screen.queryByText(/quello che uso ogni giorno/, { ignore: '[aria-hidden="true"] *, [aria-hidden="true"]' })).toBeNull()
   })
 
@@ -53,6 +55,6 @@ describe('BarraStack', () => {
   it('la barra è una decorazione e la didascalia ha la sua etichetta di layout', () => {
     const { container } = render(<BarraStack />)
     expect(container.querySelector('ul')!.closest('.deco')).not.toBeNull()
-    expect(container.querySelector('#didascalia-stack')).toHaveAttribute('data-i', 'p.didascalia')
+    expect(container.querySelector('#didascalia-stack')!.closest('p')).toHaveAttribute('data-i', 'p.didascalia')
   })
 })
