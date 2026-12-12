@@ -6,12 +6,21 @@
   --color-tenue: #a39e95;
   --color-linea: #2e2c29;
   --color-accento: #d4b24c;
+  --color-bordo: #4a4743;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-poster: 'Anton', Impact, sans-serif;
 
   --container-pagina: 75rem;
+
+  --animate-lampeggia: lampeggia 1.1s step-end infinite;
+
+  @keyframes lampeggia {
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
