@@ -16,7 +16,7 @@ describe('Percorso', () => {
     expect(righe.map((riga) => riga.textContent)).toEqual([
       '2026-12 feat: corso Full Stack Arkemis, 160 ore · DejaBug al Demo Day',
       '2026 feat: corso Front-end Develhope · React e TypeScript',
-      '2025-10 refactor: da referente tecnico (Ecoparking) a developer',
+      '2025-10 refactor: da referente tecnico a developer',
       '2022-05 init: primo lavoro, settore edile',
     ])
     expect(righe[0].querySelector('time')).toHaveAttribute('datetime', '2026-12')

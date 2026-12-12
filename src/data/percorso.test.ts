@@ -6,7 +6,7 @@ describe('percorso', () => {
     expect(percorso.map((tappa) => `${tappa.data} ${tappa.tipo}: ${tappa.testo}`)).toEqual([
       '2026-12 feat: corso Full Stack Arkemis, 160 ore · DejaBug al Demo Day',
       '2026 feat: corso Front-end Develhope · React e TypeScript',
-      '2025-10 refactor: da referente tecnico (Ecoparking) a developer',
+      '2025-10 refactor: da referente tecnico a developer',
       '2022-05 init: primo lavoro, settore edile',
     ])
   })
