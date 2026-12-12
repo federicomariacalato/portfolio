@@ -146,6 +146,10 @@
     -webkit-text-stroke-color 0.8s;
 }
 
+html:has(.fase-0) {
+  background-color: #fff;
+}
+
 .fase-0 {
   background-color: #fff;
   color: #000;

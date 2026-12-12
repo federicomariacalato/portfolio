@@ -88,6 +88,12 @@ describe('etichette della compilazione', () => {
   })
 })
 
+describe('fase 0', () => {
+  it('colora di bianco anche il fondo del rimbalzo dello scroll', () => {
+    expect(css).toContain('html:has(.fase-0)')
+  })
+})
+
 describe('index.html', () => {
   it('ha il titolo, la descrizione e i tag per l’anteprima del link', () => {
     expect(html).toContain('<title>Federico Maria Calato · Junior Developer a Palermo</title>')
