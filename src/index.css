@@ -6,6 +6,10 @@
   --color-tenue: #a39e95;
   --color-linea: #2e2c29;
   --color-accento: #d4b24c;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-poster: 'Anton', Impact, sans-serif;
 }
 
 @layer base {
@@ -13,6 +17,8 @@
     color-scheme: dark;
     background-color: var(--color-fondo);
     color: var(--color-testo);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
