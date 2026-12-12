@@ -10,6 +10,8 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-poster: 'Anton', Impact, sans-serif;
+
+  --container-pagina: 75rem;
 }
 
 @layer base {
@@ -19,6 +21,21 @@
     color: var(--color-testo);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  section[id] {
+    scroll-margin-top: 1rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accento);
+    outline-offset: 3px;
   }
 
   ::selection {

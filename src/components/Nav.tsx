@@ -3,15 +3,28 @@ import { vociNavigazione } from '../data/navigazione.ts'
 export default function Nav() {
   return (
     <header>
-      <nav aria-label="Principale">
-        <a href="#top" aria-label="Federico Maria Calato, torna all'inizio">
-          FedericoMariaCalato<span aria-hidden="true">._</span>
+      <nav
+        aria-label="Principale"
+        className="mx-auto flex max-w-pagina flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-5 font-mono text-sm sm:px-7 sm:py-[22px]"
+      >
+        <a
+          href="#top"
+          aria-label="Federico Maria Calato, torna all'inizio"
+          className="text-[17px] font-medium transition-colors hover:text-accento motion-reduce:transition-none sm:text-lg"
+        >
+          FedericoMariaCalato<span aria-hidden="true" className="text-accento">._</span>
         </a>
-        <ul>
+        <ul className="flex w-full justify-between gap-x-[22px] sm:w-auto sm:justify-start">
           {vociNavigazione.map((voce) => (
             <li key={voce.ancora}>
-              <a href={voce.ancora}>
-                <span aria-hidden="true">// {voce.numero} </span>
+              <a
+                href={voce.ancora}
+                className="transition-colors hover:text-accento motion-reduce:transition-none"
+              >
+                <span aria-hidden="true" className="text-tenue">
+                  <span className="hidden sm:inline">// </span>
+                  {voce.numero}{' '}
+                </span>
                 {voce.etichetta}
               </a>
             </li>
