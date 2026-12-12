@@ -13,8 +13,9 @@ export function posizioneAccanto(riga: Riquadro, sezione: Riquadro, altezzaFines
   const centro = sopra ? riga.top - anteprima.distanza - mezza : riga.bottom + anteprima.distanza + mezza
   const minimo = anteprima.distanza + mezza
   const massimo = altezzaFinestra - anteprima.distanza - mezza
+  const visibile = riga.bottom > 0 && riga.top < altezzaFinestra
   return {
     x: riga.right - sezione.left - anteprima.larghezza / 2,
-    y: Math.max(minimo, Math.min(massimo, centro)) - sezione.top,
+    y: (visibile ? Math.max(minimo, Math.min(massimo, centro)) : centro) - sezione.top,
   }
 }

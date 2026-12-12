@@ -207,6 +207,16 @@ describe('anteprima con la tastiera', () => {
     expect(anteprima(container)).toHaveAttribute('src', progetti[1].screenshot)
   })
 
+  it('ricalcola la posizione mentre la pagina scorre verso la riga', async () => {
+    simulaMedia({ cursore: true })
+    render(<Lavori />)
+    porta('Demo di PITWALL')
+    await caricata()
+    const misura = vi.spyOn(screen.getAllByRole('listitem')[0], 'getBoundingClientRect')
+    fireEvent.scroll(window)
+    expect(misura).toHaveBeenCalled()
+  })
+
   it('sparisce quando il focus esce dalla sezione', async () => {
     simulaMedia({ cursore: true })
     const { container } = render(

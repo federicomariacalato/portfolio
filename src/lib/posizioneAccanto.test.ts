@@ -23,11 +23,16 @@ describe('posizioneAccanto', () => {
 
   it.each([
     { caso: 'riga in cima senza posto sotto', top: 100, altezza: 400 },
-    { caso: 'riga oltre il bordo basso', top: 900, altezza: finestra },
-    { caso: 'riga oltre il bordo alto', top: -600, altezza: finestra },
+    { caso: 'riga che spunta dal bordo basso', top: 750, altezza: finestra },
+    { caso: 'riga che spunta dal bordo alto', top: -180, altezza: finestra },
   ])('resta dentro la finestra: $caso', ({ top, altezza }) => {
     const { alto, basso } = bordi(posizioneAccanto(riga(top), sezione, altezza).y)
     expect(alto).toBeGreaterThanOrEqual(anteprima.distanza)
     expect(basso).toBeLessThanOrEqual(altezza - anteprima.distanza)
+  })
+
+  it('se la riga è fuori dallo schermo la segue invece di restare in vista', () => {
+    const { y } = posizioneAccanto(riga(-600), sezione, finestra)
+    expect(bordi(y).alto).toBe(-400 + anteprima.distanza)
   })
 })

@@ -15,6 +15,7 @@ export default function Lavori() {
   const cursore = useRef<{ x: number; y: number } | null>(null)
   const daTastiera = useRef(false)
   const attesa = useRef(0)
+  const rigaAttiva = useRef<HTMLElement | null>(null)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
@@ -24,8 +25,19 @@ export default function Lavori() {
     y.set(clientY - riquadro.top)
   }
 
+  function accosta(riga: HTMLElement) {
+    const punto = posizioneAccanto(
+      riga.getBoundingClientRect(),
+      sezione.current!.getBoundingClientRect(),
+      window.innerHeight,
+    )
+    x.set(punto.x)
+    y.set(punto.y)
+  }
+
   function segui(evento: PointerEvent) {
     if (evento.pointerType !== 'mouse') return false
+    rigaAttiva.current = null
     cursore.current = { x: evento.clientX, y: evento.clientY }
     porta(evento.clientX, evento.clientY)
     return true
@@ -34,6 +46,7 @@ export default function Lavori() {
   function lascia() {
     cancelAnimationFrame(attesa.current)
     cursore.current = null
+    rigaAttiva.current = null
     setAttivo(null)
   }
 
@@ -53,14 +66,9 @@ export default function Lavori() {
     daTastiera.current = true
     cursore.current = null
     cancelAnimationFrame(attesa.current)
+    rigaAttiva.current = riga
     attesa.current = requestAnimationFrame(() => {
-      const punto = posizioneAccanto(
-        riga.getBoundingClientRect(),
-        sezione.current!.getBoundingClientRect(),
-        window.innerHeight,
-      )
-      x.set(punto.x)
-      y.set(punto.y)
+      accosta(riga)
       setAttivo(progetto)
     })
   }
@@ -96,6 +104,7 @@ export default function Lavori() {
     if (!attivo) return
     const scorri = () => {
       if (cursore.current) porta(cursore.current.x, cursore.current.y)
+      else if (rigaAttiva.current) accosta(rigaAttiva.current)
     }
     const premi = (evento: KeyboardEvent) => {
       if (evento.key === 'Escape') lascia()
