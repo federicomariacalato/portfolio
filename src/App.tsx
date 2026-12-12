@@ -1,6 +1,7 @@
 import BarraStack from './components/BarraStack.tsx'
 import Footer from './components/Footer.tsx'
 import Hero from './components/Hero.tsx'
+import Lavori from './components/Lavori.tsx'
 import Nav from './components/Nav.tsx'
 import { useFaseCompilazione } from './hooks/useFaseCompilazione.ts'
 
@@ -15,7 +16,7 @@ export default function App() {
       <main>
         <Hero />
         <BarraStack />
-        <section id="progetti" aria-label="Progetti" className={sezioneVuota} />
+        <Lavori />
         <section id="percorso" aria-label="Percorso" className={sezioneVuota} />
         <section id="contatti" aria-label="Contatti" className={sezioneVuota} />
       </main>

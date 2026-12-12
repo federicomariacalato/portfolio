@@ -56,10 +56,23 @@ describe('App', () => {
     expect(container.textContent).toBe(testoIniziale)
   })
 
-  it('etichetta per la fase di layout il logo, i pezzi della hero e la didascalia dello stack', () => {
+  it('etichetta per la fase di layout il logo, i pezzi della hero, la didascalia dello stack e i lavori', () => {
     const { container } = render(<App />)
     const etichette = [...container.querySelectorAll('[data-i]')].map((elemento) => elemento.getAttribute('data-i'))
-    expect(etichette).toEqual(['a.logo', 'p.kicker', 'h1 · Anton · 120px', 'p.ruolo', 'a.btn', 'a.btn', 'p.didascalia'])
+    expect(etichette).toEqual([
+      'a.logo',
+      'p.kicker',
+      'h1 · Anton · 120px',
+      'p.ruolo',
+      'a.btn',
+      'a.btn',
+      'p.didascalia',
+      'h2',
+      'a.progetto · pitwall',
+      'a.progetto · dejabug',
+      'a.progetto · terre-doliva',
+      'a.progetto · gestionale',
+    ])
   })
 
   it('con "riduci movimento" la pagina compare già finita', () => {
