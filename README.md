@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Requires Node 20 or later. No environment variables are needed.
+Requires Node 22.12 or later (Vitest 5 does not run on Node 20). No environment variables are needed.
 
 ```bash
 npm run test
