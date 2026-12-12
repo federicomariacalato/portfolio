@@ -1,5 +1,5 @@
 import { useMotionValue } from 'motion/react'
-import { lazy, Suspense, useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react'
 import { progetti, type Progetto } from '../data/progetti.ts'
 import { useAnteprimaAttiva } from '../hooks/useAnteprimaAttiva.ts'
 import { posizioneAccanto } from '../lib/posizioneAccanto.ts'
@@ -69,10 +69,6 @@ export default function Lavori() {
     if (!evento.currentTarget.contains(evento.relatedTarget)) lascia()
   }
 
-  function premi(evento: KeyboardEvent) {
-    if (evento.key === 'Escape') lascia()
-  }
-
   useEffect(() => () => cancelAnimationFrame(attesa.current), [])
 
   useEffect(() => {
@@ -88,8 +84,15 @@ export default function Lavori() {
     const scorri = () => {
       if (cursore.current) porta(cursore.current.x, cursore.current.y)
     }
+    const premi = (evento: KeyboardEvent) => {
+      if (evento.key === 'Escape') lascia()
+    }
     window.addEventListener('scroll', scorri, { passive: true })
-    return () => window.removeEventListener('scroll', scorri)
+    window.addEventListener('keydown', premi)
+    return () => {
+      window.removeEventListener('scroll', scorri)
+      window.removeEventListener('keydown', premi)
+    }
   })
 
   return (
@@ -103,7 +106,6 @@ export default function Lavori() {
       }}
       onPointerLeave={lascia}
       onBlur={esce}
-      onKeyDown={premi}
       className="relative overflow-x-clip"
     >
       <div className="mx-auto max-w-pagina px-5 pt-10 pb-20 sm:px-7">

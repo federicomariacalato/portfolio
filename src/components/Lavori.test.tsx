@@ -82,6 +82,16 @@ describe('anteprima che segue il cursore', () => {
     expect(anteprima(container)).toBeNull()
   })
 
+  it('si chiude con Esc anche se l\'ha aperta il mouse', async () => {
+    simulaMedia({ cursore: true })
+    const { container } = render(<Lavori />)
+    fireEvent.pointerEnter(screen.getAllByRole('listitem')[0], mouse)
+    await caricata()
+    expect(anteprima(container)).not.toBeNull()
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+    expect(anteprima(container)).toBeNull()
+  })
+
   it.each([
     { caso: 'un tocco', media: { cursore: true }, pointerType: 'touch' },
     { caso: 'uno schermo senza cursore', media: { cursore: false }, pointerType: 'mouse' },
