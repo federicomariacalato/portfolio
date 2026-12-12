@@ -50,5 +50,7 @@ export function useFaseCompilazione(): Fase {
     }
   }, [fase])
 
-  return riduci ? 2 : fase
+  if (riduci && fase !== 2) setFase(2)
+
+  return fase
 }
