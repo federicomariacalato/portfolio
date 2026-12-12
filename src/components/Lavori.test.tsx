@@ -100,3 +100,32 @@ describe('anteprima che segue il cursore', () => {
     expect(caricate).toEqual(progetti.slice(0, quante).map((progetto) => progetto.screenshot))
   })
 })
+
+describe('screenshot sotto le righe', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it.each([
+    { caso: 'senza cursore (telefono e touch)', media: { cursore: false } },
+    { caso: 'con "riduci movimento"', media: { cursore: true, riduci: true } },
+  ])('ogni riga ha il suo $caso', ({ media }) => {
+    simulaMedia(media)
+    render(<Lavori />)
+    const righe = screen.getAllByRole('listitem')
+    progetti.forEach((progetto, i) => {
+      const immagine = within(righe[i]).getByRole('img', { name: progetto.alt })
+      expect(immagine).toHaveAttribute('src', progetto.screenshot)
+      expect(immagine).toHaveAttribute('loading', 'lazy')
+      expect(immagine).toHaveClass('deco')
+    })
+    expect(screen.queryByText('passa sopra un nome')).toBeNull()
+  })
+
+  it('con il cursore non ci sono, e si invita a passare sopra un nome', () => {
+    simulaMedia({ cursore: true })
+    render(<Lavori />)
+    expect(screen.queryAllByRole('img')).toHaveLength(0)
+    expect(screen.getByText('passa sopra un nome')).toHaveAttribute('aria-hidden', 'true')
+  })
+})

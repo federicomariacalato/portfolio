@@ -59,9 +59,16 @@ export default function Lavori() {
       className="relative overflow-x-clip"
     >
       <div className="mx-auto max-w-pagina px-5 pt-10 pb-20 sm:px-7">
-        <h2 id="titolo-lavori" data-i="h2" className="grande pb-5 font-poster text-[64px] uppercase">
-          Lavori
-        </h2>
+        <div className="flex items-baseline justify-between gap-4 pb-5">
+          <h2 id="titolo-lavori" data-i="h2" className="grande font-poster text-[64px] uppercase">
+            Lavori
+          </h2>
+          {anteprima && (
+            <p aria-hidden="true" className="font-mono text-sm text-tenue">
+              passa sopra un nome
+            </p>
+          )}
+        </div>
         <ul>
           {progetti.map((progetto) => (
             <li
@@ -89,6 +96,17 @@ export default function Lavori() {
                   </a>
                 </p>
               </div>
+              {!anteprima && (
+                <img
+                  src={progetto.screenshot}
+                  alt={progetto.alt}
+                  width={1400}
+                  height={875}
+                  loading="lazy"
+                  decoding="async"
+                  className="deco aspect-[16/10] h-auto w-full max-w-[560px] border border-linea object-cover object-top"
+                />
+              )}
             </li>
           ))}
         </ul>
