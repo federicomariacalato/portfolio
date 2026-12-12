@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-fondo: #131313;
+  --color-testo: #ede7dc;
+  --color-tenue: #a39e95;
+  --color-linea: #2e2c29;
+  --color-accento: #d4b24c;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-fondo);
+    color: var(--color-testo);
+  }
+
+  ::selection {
+    background-color: var(--color-accento);
+    color: var(--color-fondo);
+  }
+}
