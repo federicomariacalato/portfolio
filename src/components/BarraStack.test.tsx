@@ -50,6 +50,7 @@ describe('BarraStack', () => {
     expect(gruppo).toHaveAttribute('tabindex', '0')
     expect(gruppo).toHaveClass('barra-stack')
     expect(gruppo.firstElementChild).toHaveClass('nastro-stack')
+    expect(gruppo.parentElement).toHaveClass('anello-stack', 'deco')
   })
 
   it('la barra è una decorazione e la didascalia ha la sua etichetta di layout', () => {

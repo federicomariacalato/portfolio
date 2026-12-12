@@ -84,6 +84,11 @@
   }
 
   .barra-stack:focus-visible {
+    outline: none;
+  }
+
+  .anello-stack:has(> .barra-stack:focus-visible) {
+    outline: 2px solid var(--color-accento);
     outline-offset: -2px;
   }
 

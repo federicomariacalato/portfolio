@@ -29,10 +29,12 @@ export default function BarraStack() {
         {'// '}
         <span id="didascalia-stack">stack · quello che uso ogni giorno</span>
       </p>
-      <div role="group" aria-labelledby="didascalia-stack" tabIndex={0} className="deco barra-stack py-3">
-        <div className="nastro-stack flex w-max">
-          <Lista />
-          <Lista copia />
+      <div className="deco anello-stack py-3">
+        <div role="group" aria-labelledby="didascalia-stack" tabIndex={0} className="barra-stack">
+          <div className="nastro-stack flex w-max">
+            <Lista />
+            <Lista copia />
+          </div>
         </div>
       </div>
     </section>
