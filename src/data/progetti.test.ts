@@ -19,6 +19,7 @@ describe('progetti', () => {
 
   it.each(progetti)('$nome ha uno screenshot WebP con la sua descrizione', (progetto) => {
     expect(progetto.screenshot).toMatch(/\.webp$/)
+    expect(progetto.screenshotPiccolo).toMatch(/-700.*\.webp$/)
     expect(progetto.alt.length).toBeGreaterThan(10)
     expect(progetto.descrizione.length).toBeGreaterThan(20)
   })

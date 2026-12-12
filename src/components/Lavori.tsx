@@ -181,6 +181,8 @@ export default function Lavori() {
               {!anteprima && (
                 <img
                   src={progetto.screenshot}
+                  srcSet={`${progetto.screenshotPiccolo} 700w, ${progetto.screenshot} 1400w`}
+                  sizes="(min-width: 616px) 560px, calc(100vw - 40px)"
                   alt={progetto.alt}
                   width={1400}
                   height={875}

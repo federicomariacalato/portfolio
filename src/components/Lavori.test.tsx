@@ -169,6 +169,7 @@ describe('screenshot sotto le righe', () => {
     progetti.forEach((progetto, i) => {
       const immagine = within(righe[i]).getByRole('img', { name: progetto.alt })
       expect(immagine).toHaveAttribute('src', progetto.screenshot)
+      expect(immagine.getAttribute('srcset')).toContain(`${progetto.screenshotPiccolo} 700w`)
       expect(immagine).toHaveAttribute('loading', 'lazy')
       expect(immagine).toHaveClass('deco')
     })

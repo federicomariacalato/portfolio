@@ -1,6 +1,10 @@
+import dejabugPiccolo from '../assets/progetti/dejabug-700.webp'
 import dejabug from '../assets/progetti/dejabug.webp'
+import gestionalePiccolo from '../assets/progetti/gestionale-700.webp'
 import gestionale from '../assets/progetti/gestionale.webp'
+import pitwallPiccolo from '../assets/progetti/pitwall-700.webp'
 import pitwall from '../assets/progetti/pitwall.webp'
+import terreDolivaPiccolo from '../assets/progetti/terre-doliva-700.webp'
 import terreDoliva from '../assets/progetti/terre-doliva.webp'
 
 export interface Progetto {
@@ -11,6 +15,7 @@ export interface Progetto {
   demo: string
   codice: string
   screenshot: string
+  screenshotPiccolo: string
   alt: string
 }
 
@@ -23,6 +28,7 @@ export const progetti: Progetto[] = [
     demo: 'https://pitwall-two-iota.vercel.app',
     codice: 'https://github.com/federicomariacalato/pitwall',
     screenshot: pitwall,
+    screenshotPiccolo: pitwallPiccolo,
     alt: "Home di PITWALL con l'ultima gara e la classifica del campionato",
   },
   {
@@ -33,6 +39,7 @@ export const progetti: Progetto[] = [
     demo: 'https://dejabug.vercel.app',
     codice: 'https://github.com/federicomariacalato/dejabug',
     screenshot: dejabug,
+    screenshotPiccolo: dejabugPiccolo,
     alt: 'Ricerca di DejaBug: un errore di Python incollato e i bug simili già risolti',
   },
   {
@@ -43,6 +50,7 @@ export const progetti: Progetto[] = [
     demo: 'https://terre-doliva-ecommerce.vercel.app',
     codice: 'https://github.com/federicomariacalato/terre-doliva-ecommerce',
     screenshot: terreDoliva,
+    screenshotPiccolo: terreDolivaPiccolo,
     alt: "Home di Terre d'Oliva con la bottiglia d'olio e il pulsante per esplorare la raccolta",
   },
   {
@@ -53,6 +61,7 @@ export const progetti: Progetto[] = [
     demo: 'https://management-software-three.vercel.app',
     codice: 'https://github.com/federicomariacalato/management-software',
     screenshot: gestionale,
+    screenshotPiccolo: gestionalePiccolo,
     alt: 'Dashboard del gestionale con ricavi, ordini e grafico delle vendite',
   },
 ]
