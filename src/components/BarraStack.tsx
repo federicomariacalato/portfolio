@@ -23,6 +23,7 @@ export default function BarraStack() {
     <section id="stack" aria-label="Stack tecnologico" className="border-y border-linea pt-7 pb-5">
       <p
         id="didascalia-stack"
+        aria-hidden="true"
         data-i="p.didascalia"
         className="mx-auto mb-2.5 max-w-pagina px-5 font-mono text-[13px] text-tenue sm:px-7"
       >
