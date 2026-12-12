@@ -56,7 +56,7 @@ describe('App', () => {
     expect(container.textContent).toBe(testoIniziale)
   })
 
-  it('etichetta per la fase di layout il logo, i pezzi della hero, la didascalia dello stack, i lavori e il percorso', () => {
+  it('etichetta per la fase di layout il logo, i pezzi della hero, la didascalia dello stack, i lavori, il percorso e i contatti', () => {
     const { container } = render(<App />)
     const etichette = [...container.querySelectorAll('[data-i]')].map((elemento) => elemento.getAttribute('data-i'))
     expect(etichette).toEqual([
@@ -74,6 +74,7 @@ describe('App', () => {
       'a.progetto · gestionale',
       'h2',
       'pre.git-log',
+      'a.cta · 180px',
     ])
   })
 
