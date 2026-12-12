@@ -105,7 +105,7 @@ describe('index.html', () => {
   })
 
   it('i file che cita esistono in public', () => {
-    for (const nome of ['favicon.svg', 'apple-touch-icon.png', 'og-image.png']) {
+    for (const nome of ['favicon.svg', 'apple-touch-icon.png', 'og-image.png', 'robots.txt']) {
       expect(filePubblici).toContain(`../public/${nome}`)
     }
   })

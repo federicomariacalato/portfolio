@@ -8,6 +8,7 @@ const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const urlSito = dominio ? `https://${dominio}` : ''
 
 export default defineConfig({
+  appType: 'mpa',
   plugins: [
     react(),
     tailwindcss(),
