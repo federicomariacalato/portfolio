@@ -129,3 +129,78 @@ describe('screenshot sotto le righe', () => {
     expect(screen.getByText('passa sopra un nome')).toHaveAttribute('aria-hidden', 'true')
   })
 })
+
+describe('anteprima con la tastiera', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const anteprima = (container: HTMLElement) => container.querySelector('img.anteprima-cursore')
+  const caricata = () => act(async () => void (await vi.dynamicImportSettled()))
+  const porta = (nome: string) => act(() => screen.getByRole('link', { name: nome }).focus())
+
+  it('compare quando il focus entra in una riga e la segue', async () => {
+    simulaMedia({ cursore: true })
+    const { container } = render(<Lavori />)
+    porta('Demo di PITWALL')
+    await caricata()
+    expect(anteprima(container)).toHaveAttribute('src', progetti[0].screenshot)
+    porta('Codice di DejaBug')
+    expect(anteprima(container)).toHaveAttribute('src', progetti[1].screenshot)
+  })
+
+  it('sparisce quando il focus esce dalla sezione', async () => {
+    simulaMedia({ cursore: true })
+    const { container } = render(
+      <>
+        <Lavori />
+        <button type="button">fuori</button>
+      </>,
+    )
+    porta('Demo di PITWALL')
+    await caricata()
+    expect(anteprima(container)).not.toBeNull()
+    act(() => screen.getByRole('button', { name: 'fuori' }).focus())
+    expect(anteprima(container)).toBeNull()
+  })
+
+  it('si chiude con Esc', async () => {
+    simulaMedia({ cursore: true })
+    const { container } = render(<Lavori />)
+    porta('Demo di PITWALL')
+    await caricata()
+    expect(anteprima(container)).not.toBeNull()
+    fireEvent.keyDown(screen.getByRole('link', { name: 'Demo di PITWALL' }), { key: 'Escape' })
+    expect(anteprima(container)).toBeNull()
+  })
+
+  it('non compare senza cursore', async () => {
+    simulaMedia({ cursore: false })
+    const { container } = render(<Lavori />)
+    porta('Demo di PITWALL')
+    await caricata()
+    expect(anteprima(container)).toBeNull()
+  })
+
+  it('porta sopra l\'anteprima solo i link della riga attiva', () => {
+    render(<Lavori />)
+    const attivi = ['relative', 'group-hover:z-20', 'group-focus-within:z-20']
+    expect(screen.getByRole('link', { name: 'Codice di PITWALL' })).toHaveClass(...attivi)
+    expect(screen.getByRole('link', { name: 'Demo di PITWALL' }).firstElementChild).toHaveClass(...attivi)
+  })
+
+  it('lo scroll sotto un mouse fermo non le toglie l\'anteprima', async () => {
+    simulaMedia({ cursore: true })
+    const { container } = render(<Lavori />)
+    const righe = screen.getAllByRole('listitem')
+    const mouse = { pointerType: 'mouse', clientX: 300, clientY: 200 }
+    porta('Demo di PITWALL')
+    await caricata()
+
+    fireEvent.pointerEnter(righe[2], mouse)
+    expect(anteprima(container)).toHaveAttribute('src', progetti[0].screenshot)
+
+    fireEvent.pointerMove(righe[2], mouse)
+    expect(anteprima(container)).toHaveAttribute('src', progetti[2].screenshot)
+  })
+})

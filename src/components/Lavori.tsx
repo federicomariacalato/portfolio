@@ -1,7 +1,8 @@
 import { useMotionValue } from 'motion/react'
-import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react'
 import { progetti, type Progetto } from '../data/progetti.ts'
 import { useAnteprimaAttiva } from '../hooks/useAnteprimaAttiva.ts'
+import { posizioneAccanto } from '../lib/posizioneAccanto.ts'
 
 const caricaAnteprima = () => import('./AnteprimaCursore.tsx')
 const AnteprimaCursore = lazy(caricaAnteprima)
@@ -11,6 +12,7 @@ export default function Lavori() {
   const [attivo, setAttivo] = useState<Progetto | null>(null)
   const sezione = useRef<HTMLElement>(null)
   const cursore = useRef<{ x: number; y: number } | null>(null)
+  const daTastiera = useRef(false)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
@@ -30,6 +32,37 @@ export default function Lavori() {
   function lascia() {
     cursore.current = null
     setAttivo(null)
+  }
+
+  function punta(evento: PointerEvent, progetto: Progetto) {
+    if (segui(evento)) setAttivo(progetto)
+  }
+
+  function muovi(evento: PointerEvent, progetto: Progetto) {
+    daTastiera.current = false
+    punta(evento, progetto)
+  }
+
+  function affianca(evento: FocusEvent<HTMLLIElement>, progetto: Progetto, sopra: boolean) {
+    if (!evento.target.matches(':focus-visible')) return
+    const punto = posizioneAccanto(
+      evento.currentTarget.getBoundingClientRect(),
+      sezione.current!.getBoundingClientRect(),
+      sopra,
+    )
+    daTastiera.current = true
+    cursore.current = null
+    x.set(punto.x)
+    y.set(punto.y)
+    setAttivo(progetto)
+  }
+
+  function esce(evento: FocusEvent) {
+    if (!evento.currentTarget.contains(evento.relatedTarget)) lascia()
+  }
+
+  function premi(evento: KeyboardEvent) {
+    if (evento.key === 'Escape') lascia()
   }
 
   useEffect(() => {
@@ -54,8 +87,13 @@ export default function Lavori() {
       ref={sezione}
       id="progetti"
       aria-labelledby="titolo-lavori"
-      onPointerMove={segui}
+      onPointerMove={(evento) => {
+        daTastiera.current = false
+        segui(evento)
+      }}
       onPointerLeave={lascia}
+      onBlur={esce}
+      onKeyDown={premi}
       className="relative overflow-x-clip"
     >
       <div className="mx-auto max-w-pagina px-5 pt-10 pb-20 sm:px-7">
@@ -70,28 +108,38 @@ export default function Lavori() {
           )}
         </div>
         <ul>
-          {progetti.map((progetto) => (
+          {progetti.map((progetto, indice) => (
             <li
               key={progetto.id}
               data-i={`a.progetto · ${progetto.id}`}
               onPointerEnter={(evento) => {
-                if (segui(evento)) setAttivo(progetto)
+                if (!daTastiera.current) punta(evento, progetto)
               }}
-              className="relative flex flex-wrap items-baseline gap-x-6 gap-y-3 border-t border-linea py-7"
+              onPointerMove={(evento) => muovi(evento, progetto)}
+              onFocus={(evento) => affianca(evento, progetto, indice >= progetti.length / 2)}
+              className="group relative flex flex-wrap items-baseline gap-x-6 gap-y-3 border-t border-linea py-7 focus-within:pl-4 hover:pl-4 motion-safe:transition-[padding] motion-safe:duration-300"
             >
               <span aria-hidden="true" className="font-mono text-base text-accento">
                 {progetto.numero}
               </span>
               <h3 className="grande flex-[1_1_400px] font-poster text-[clamp(48px,8vw,104px)] leading-[0.95] uppercase">
-                {progetto.nome}
+                <span className="transition-colors duration-200 group-focus-within:text-accento group-hover:text-accento motion-reduce:transition-none">
+                  {progetto.nome}
+                </span>
               </h3>
               <div className="flex-[0_1_300px]">
                 <p className="text-[15px] leading-normal text-tenue">{progetto.descrizione}</p>
-                <p className="mt-3 flex gap-5 font-mono text-sm">
+                <p className="mt-2 -ml-2 flex gap-2 font-mono text-sm">
                   <a href={progetto.demo} aria-label={`Demo di ${progetto.nome}`} className="after:absolute after:inset-0">
-                    Demo <span aria-hidden="true">↗</span>
+                    <span className="relative inline-block px-2 py-2.5 group-focus-within:z-20 group-hover:z-20 group-focus-within:bg-fondo group-hover:bg-fondo">
+                      Demo <span aria-hidden="true">↗</span>
+                    </span>
                   </a>
-                  <a href={progetto.codice} aria-label={`Codice di ${progetto.nome}`} className="relative">
+                  <a
+                    href={progetto.codice}
+                    aria-label={`Codice di ${progetto.nome}`}
+                    className="relative inline-block px-2 py-2.5 transition-colors group-focus-within:z-20 group-focus-within:bg-fondo group-hover:z-20 group-hover:bg-fondo hover:text-accento motion-reduce:transition-none"
+                  >
                     Codice <span aria-hidden="true">↗</span>
                   </a>
                 </p>
