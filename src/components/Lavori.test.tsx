@@ -221,3 +221,37 @@ describe('anteprima con la tastiera', () => {
     expect(anteprima(container)).toHaveAttribute('src', progetti[2].screenshot)
   })
 })
+
+describe('anteprima durante lo scroll', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+
+  const mouse = { pointerType: 'mouse', clientX: 300, clientY: 200 }
+  const diScroll = (chiamate: unknown[][]) => chiamate.filter(([evento]) => evento === 'scroll').map(([, funzione]) => funzione)
+
+  function disegna() {
+    simulaMedia({ cursore: true })
+    const aggiunti = vi.spyOn(window, 'addEventListener')
+    const tolti = vi.spyOn(window, 'removeEventListener')
+    const { unmount } = render(<Lavori />)
+    fireEvent.pointerEnter(screen.getAllByRole('listitem')[0], mouse)
+    const ascoltatore = diScroll(aggiunti.mock.calls).at(-1)
+    return { ascoltatore, tolti: () => diScroll(tolti.mock.calls), unmount }
+  }
+
+  it('ascolta lo scroll su una riga e smette uscendo dalla sezione', () => {
+    const { ascoltatore, tolti } = disegna()
+    expect(ascoltatore).toBeTypeOf('function')
+    fireEvent.pointerLeave(screen.getByRole('region', { name: 'Lavori' }), mouse)
+    expect(tolti()).toContain(ascoltatore)
+  })
+
+  it('smette di ascoltare quando il componente viene smontato', () => {
+    const { ascoltatore, tolti, unmount } = disegna()
+    expect(ascoltatore).toBeTypeOf('function')
+    unmount()
+    expect(tolti()).toContain(ascoltatore)
+  })
+})
