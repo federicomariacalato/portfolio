@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import html from '../index.html?raw'
 import css from './index.css?raw'
 
 function chiudi(apertura: number) {
@@ -76,5 +77,24 @@ describe('barra dello stack', () => {
 describe('etichette della fase di layout', () => {
   it('non ereditano il contorno dei titoli', () => {
     expect(blocco('.fase-1 [data-i]::after {')).toContain('-webkit-text-stroke: 0')
+  })
+})
+
+const filePubblici = Object.keys(import.meta.glob('../public/*.{svg,png,pdf,txt}'))
+
+describe('index.html', () => {
+  it('ha il titolo, la descrizione e i tag per l’anteprima del link', () => {
+    expect(html).toContain('<title>Federico Maria Calato · Junior Developer a Palermo</title>')
+    for (const nome of ['og:title', 'og:description', 'og:image:width', 'og:image:height']) {
+      expect(html).toContain(`property="${nome}"`)
+    }
+    expect(html).toContain('name="description"')
+    expect(html).toContain('name="twitter:card" content="summary_large_image"')
+  })
+
+  it('i file che cita esistono in public', () => {
+    for (const nome of ['favicon.svg', 'apple-touch-icon.png', 'og-image.png']) {
+      expect(filePubblici).toContain(`../public/${nome}`)
+    }
   })
 })

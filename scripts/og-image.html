@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+  <meta charset="utf-8" />
+  <style>
+    @font-face {
+      font-family: 'Anton';
+      src: url('../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2');
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2');
+    }
+    body {
+      margin: 0;
+      width: 1200px;
+      height: 630px;
+      position: relative;
+      overflow: hidden;
+      background: #131313;
+      color: #ede7dc;
+      font-family: 'JetBrains Mono';
+      text-align: center;
+    }
+    div {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#34312c 2px, transparent 2px);
+      background-size: 32px 32px;
+      background-position: center;
+    }
+    .luce {
+      background-image: radial-gradient(#d4b24c 2.5px, transparent 2.5px);
+      mask-image: radial-gradient(300px circle at 1080px 110px, #000, transparent);
+    }
+    main {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    p {
+      margin: 0;
+    }
+    .stato {
+      color: #d4b24c;
+      font-size: 28px;
+    }
+    h1 {
+      margin: 24px 0 34px;
+      font: 400 170px/1 'Anton';
+      text-transform: uppercase;
+      white-space: pre-line;
+    }
+    .ruolo {
+      color: #a39e95;
+      font-size: 30px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+  </style>
+  <div></div>
+  <div class="luce"></div>
+  <main>
+    <p class="stato">&gt; aperto a nuove opportunità_</p>
+    <h1>Federico Maria
+Calato</h1>
+    <p class="ruolo">Junior developer · Palermo</p>
+  </main>
+</html>
