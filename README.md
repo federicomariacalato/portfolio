@@ -6,12 +6,14 @@ Built to practise a small, fast, accessible front end with a strong visual ident
 
 **Live demo:** coming soon.
 
-> Work in progress: the hero, stack bar and projects are in place; the timeline and contacts are still to come.
+> Work in progress: all the sections are in place; SEO, final polish and publishing are still to come.
 
 ## Features
 
 - **One page, anchored sections:** the navigation scrolls smoothly to projects, timeline and contacts with plain CSS (`scroll-behavior` and `scroll-margin-top`), no JavaScript.
 - **Projects with a live preview:** on a wide screen with a mouse, the screenshot of a project follows the cursor and tilts with its speed; on touch screens, narrow screens and with reduced motion the screenshots sit under each project. Keyboard focus shows the preview next to the row, and Escape closes it.
+- **Timeline as a git log:** study and work history written as commits, newest first, as a real ordered list with machine-readable dates.
+- **Contacts:** a big "Scrivimi" email link, the address in plain text for visitors without a mail app, LinkedIn, GitHub and the CV as a PDF download.
 - **Reduced motion respected:** smooth scrolling and transitions turn off when the visitor asks the system for reduced motion.
 - **Mobile first:** designed from 375px up; on small screens the navigation wraps onto two lines instead of overflowing.
 - **Self-hosted fonts:** Anton, Inter and JetBrains Mono come from Fontsource and are served with the site, so there are no requests to third-party font servers.
@@ -55,7 +57,7 @@ npm run build
 ```text
 src/
 ├─ components/   one component per file (Nav, Hero, Lavori, …)
-├─ data/         static content (navigation, projects, stack)
+├─ data/         static content (navigation, projects, stack, timeline, contacts)
 ├─ test/         test setup
 ├─ App.tsx       the page and its sections
 ├─ assets/       project screenshots in WebP
@@ -63,6 +65,7 @@ src/
 ├─ lib/          pure logic, with tests next to it
 ├─ fonts.ts      font imports
 └─ index.css     Tailwind and theme tokens
+public/          files served as they are (favicon, CV)
 ```
 
 ## Credits
