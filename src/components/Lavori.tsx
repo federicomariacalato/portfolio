@@ -4,7 +4,8 @@ import { progetti, type Progetto } from '../data/progetti.ts'
 import { useAnteprimaAttiva } from '../hooks/useAnteprimaAttiva.ts'
 import { posizioneAccanto } from '../lib/posizioneAccanto.ts'
 
-const caricaAnteprima = () => import('./AnteprimaCursore.tsx').catch(() => ({ default: () => null }))
+const caricaAnteprima = () =>
+  import('./AnteprimaCursore.tsx').catch((): typeof import('./AnteprimaCursore.tsx') => ({ default: () => null }))
 const AnteprimaCursore = lazy(caricaAnteprima)
 
 export default function Lavori() {
