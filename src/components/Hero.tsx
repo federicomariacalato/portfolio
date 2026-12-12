@@ -1,3 +1,4 @@
+import { contatti } from '../data/contatti.ts'
 import SfondoGriglia from './SfondoGriglia.tsx'
 
 export default function Hero() {
@@ -24,7 +25,7 @@ export default function Hero() {
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <a
-            href="/cv-federico-calato.pdf"
+            href={contatti.cv}
             download
             data-i="a.btn"
             className="bg-accento px-4 py-3.5 text-[15px] font-medium text-fondo transition-colors hover:bg-testo motion-reduce:transition-none sm:px-6 sm:py-[15px] sm:text-base"
