@@ -1,6 +1,7 @@
-import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { progetti } from '../data/progetti.ts'
+import { simulaMedia } from '../test/matchMedia.ts'
 import Lavori from './Lavori.tsx'
 
 describe('Lavori', () => {
@@ -32,5 +33,70 @@ describe('Lavori', () => {
     for (const progetto of progetti) {
       expect(screen.getByRole('link', { name: `Demo di ${progetto.nome}` })).toHaveClass('after:absolute', 'after:inset-0')
     }
+  })
+})
+
+describe('anteprima che segue il cursore', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const anteprima = (container: HTMLElement) => container.querySelector('img.anteprima-cursore')
+  const mouse = { pointerType: 'mouse', clientX: 300, clientY: 200 }
+  const caricata = () => act(async () => void (await vi.dynamicImportSettled()))
+
+  it('compare passando sopra una riga e cambia con la riga', async () => {
+    simulaMedia({ cursore: true })
+    const { container } = render(<Lavori />)
+    const righe = screen.getAllByRole('listitem')
+    expect(anteprima(container)).toBeNull()
+
+    fireEvent.pointerEnter(righe[0], mouse)
+    await caricata()
+    expect(anteprima(container)).toHaveAttribute('src', progetti[0].screenshot)
+    expect(anteprima(container)).toHaveAttribute('aria-hidden', 'true')
+
+    fireEvent.pointerEnter(righe[2], mouse)
+    expect(anteprima(container)).toHaveAttribute('src', progetti[2].screenshot)
+  })
+
+  it('sparisce uscendo dalla sezione', async () => {
+    simulaMedia({ cursore: true })
+    const { container } = render(<Lavori />)
+    fireEvent.pointerEnter(screen.getAllByRole('listitem')[0], mouse)
+    await caricata()
+    expect(anteprima(container)).not.toBeNull()
+    fireEvent.pointerLeave(screen.getByRole('region', { name: 'Lavori' }), mouse)
+    expect(anteprima(container)).toBeNull()
+  })
+
+  it.each([
+    { caso: 'un tocco', media: { cursore: true }, pointerType: 'touch' },
+    { caso: 'uno schermo senza cursore', media: { cursore: false }, pointerType: 'mouse' },
+    { caso: '"riduci movimento"', media: { cursore: true, riduci: true }, pointerType: 'mouse' },
+  ])('non compare con $caso', async ({ media, pointerType }) => {
+    simulaMedia(media)
+    const { container } = render(<Lavori />)
+    fireEvent.pointerEnter(screen.getAllByRole('listitem')[0], { ...mouse, pointerType })
+    await caricata()
+    expect(anteprima(container)).toBeNull()
+  })
+
+  it.each([
+    { cursore: true, quante: progetti.length },
+    { cursore: false, quante: 0 },
+  ])('con cursore=$cursore precarica $quante immagini', ({ cursore, quante }) => {
+    simulaMedia({ cursore })
+    const caricate: string[] = []
+    vi.stubGlobal(
+      'Image',
+      class {
+        set src(indirizzo: string) {
+          caricate.push(indirizzo)
+        }
+      },
+    )
+    render(<Lavori />)
+    expect(caricate).toEqual(progetti.slice(0, quante).map((progetto) => progetto.screenshot))
   })
 })

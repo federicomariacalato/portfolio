@@ -1,8 +1,63 @@
-import { progetti } from '../data/progetti.ts'
+import { useMotionValue } from 'motion/react'
+import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { progetti, type Progetto } from '../data/progetti.ts'
+import { useAnteprimaAttiva } from '../hooks/useAnteprimaAttiva.ts'
+
+const caricaAnteprima = () => import('./AnteprimaCursore.tsx')
+const AnteprimaCursore = lazy(caricaAnteprima)
 
 export default function Lavori() {
+  const anteprima = useAnteprimaAttiva()
+  const [attivo, setAttivo] = useState<Progetto | null>(null)
+  const sezione = useRef<HTMLElement>(null)
+  const cursore = useRef<{ x: number; y: number } | null>(null)
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+
+  function porta(clientX: number, clientY: number) {
+    const riquadro = sezione.current!.getBoundingClientRect()
+    x.set(clientX - riquadro.left)
+    y.set(clientY - riquadro.top)
+  }
+
+  function segui(evento: PointerEvent) {
+    if (evento.pointerType !== 'mouse') return false
+    cursore.current = { x: evento.clientX, y: evento.clientY }
+    porta(evento.clientX, evento.clientY)
+    return true
+  }
+
+  function lascia() {
+    cursore.current = null
+    setAttivo(null)
+  }
+
+  useEffect(() => {
+    if (!anteprima) return
+    void caricaAnteprima()
+    for (const progetto of progetti) {
+      new Image().src = progetto.screenshot
+    }
+  }, [anteprima])
+
+  useEffect(() => {
+    if (!attivo) return
+    const scorri = () => {
+      if (cursore.current) porta(cursore.current.x, cursore.current.y)
+    }
+    window.addEventListener('scroll', scorri, { passive: true })
+    return () => window.removeEventListener('scroll', scorri)
+  })
+
   return (
-    <section id="progetti" aria-labelledby="titolo-lavori" className="border-linea">
+    <section
+      ref={sezione}
+      id="progetti"
+      aria-labelledby="titolo-lavori"
+      onPointerMove={segui}
+      onPointerLeave={lascia}
+      className="relative overflow-x-clip"
+    >
       <div className="mx-auto max-w-pagina px-5 pt-10 pb-20 sm:px-7">
         <h2 id="titolo-lavori" data-i="h2" className="grande pb-5 font-poster text-[64px] uppercase">
           Lavori
@@ -12,6 +67,9 @@ export default function Lavori() {
             <li
               key={progetto.id}
               data-i={`a.progetto · ${progetto.id}`}
+              onPointerEnter={(evento) => {
+                if (segui(evento)) setAttivo(progetto)
+              }}
               className="relative flex flex-wrap items-baseline gap-x-6 gap-y-3 border-t border-linea py-7"
             >
               <span aria-hidden="true" className="font-mono text-base text-accento">
@@ -35,6 +93,11 @@ export default function Lavori() {
           ))}
         </ul>
       </div>
+      {anteprima && attivo && (
+        <Suspense>
+          <AnteprimaCursore x={x} y={y} immagine={attivo.screenshot} />
+        </Suspense>
+      )}
     </section>
   )
 }

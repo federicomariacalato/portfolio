@@ -1,18 +1,24 @@
 import { vi } from 'vitest'
+import { queryCursore } from '../hooks/useAnteprimaAttiva.ts'
 
 export interface MediaFinta {
   imposta: (corrisponde: boolean) => void
 }
 
 export function simulaRiduciMovimento(corrisponde: boolean): MediaFinta {
-  let stato = corrisponde
+  return simulaMedia({ riduci: corrisponde })
+}
+
+export function simulaMedia({ riduci = false, cursore = false }): MediaFinta {
+  let stato = riduci
   const ascoltatori = new Set<(evento: MediaQueryListEvent) => void>()
 
   vi.stubGlobal(
     'matchMedia',
     vi.fn((query: string) => ({
       get matches() {
-        return query.includes('prefers-reduced-motion: reduce') ? stato : false
+        if (query.includes('prefers-reduced-motion: reduce')) return stato
+        return query === queryCursore && cursore
       },
       media: query,
       onchange: null,
