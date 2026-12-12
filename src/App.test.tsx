@@ -56,10 +56,10 @@ describe('App', () => {
     expect(container.textContent).toBe(testoIniziale)
   })
 
-  it('etichetta per la fase di layout il logo e i pezzi della hero', () => {
+  it('etichetta per la fase di layout il logo, i pezzi della hero e la didascalia dello stack', () => {
     const { container } = render(<App />)
     const etichette = [...container.querySelectorAll('[data-i]')].map((elemento) => elemento.getAttribute('data-i'))
-    expect(etichette).toEqual(['a.logo', 'p.kicker', 'h1 · Anton · 120px', 'p.ruolo', 'a.btn', 'a.btn'])
+    expect(etichette).toEqual(['a.logo', 'p.kicker', 'h1 · Anton · 120px', 'p.ruolo', 'a.btn', 'a.btn', 'p.didascalia'])
   })
 
   it('con "riduci movimento" la pagina compare già finita', () => {

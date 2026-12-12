@@ -1,3 +1,4 @@
+import BarraStack from './components/BarraStack.tsx'
 import Footer from './components/Footer.tsx'
 import Hero from './components/Hero.tsx'
 import Nav from './components/Nav.tsx'
@@ -13,7 +14,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <section id="stack" aria-label="Stack tecnologico" className="min-h-40 border-y border-linea" />
+        <BarraStack />
         <section id="progetti" aria-label="Progetti" className={sezioneVuota} />
         <section id="percorso" aria-label="Percorso" className={sezioneVuota} />
         <section id="contatti" aria-label="Contatti" className={sezioneVuota} />
