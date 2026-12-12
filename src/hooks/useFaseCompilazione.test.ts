@@ -91,6 +91,19 @@ describe('useFaseCompilazione', () => {
     expect(result.current).toBe(2)
   })
 
+  it('se "riduci movimento" si accende e si spegne, la pagina resta finita', () => {
+    const media = simulaRiduciMovimento(false)
+    const { result } = renderHook(() => useFaseCompilazione())
+    act(() => vi.advanceTimersByTime(300))
+    act(() => media.imposta(true))
+    expect(result.current).toBe(2)
+    act(() => vi.advanceTimersByTime(700))
+    act(() => media.imposta(false))
+    expect(result.current).toBe(2)
+    act(() => vi.advanceTimersByTime(5000))
+    expect(result.current).toBe(2)
+  })
+
   it('funziona anche se sessionStorage non è disponibile', () => {
     simulaRiduciMovimento(false)
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
