@@ -58,3 +58,7 @@ src/
 ├─ fonts.ts      font imports
 └─ index.css     Tailwind and theme tokens
 ```
+
+## Credits
+
+Technology logos from [Simple Icons](https://simpleicons.org) (CC0 1.0). Git logo by Jason Long, licensed under CC BY 3.0. JavaScript logo licensed under MIT. All logos are trademarks of their respective owners, used only to name the technologies.
