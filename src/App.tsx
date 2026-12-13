@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import BarraStack from './components/BarraStack.tsx'
 import Contatti from './components/Contatti.tsx'
 import Footer from './components/Footer.tsx'
@@ -21,6 +22,7 @@ export default function App() {
         <Contatti />
       </main>
       <Footer />
+      <Analytics />
     </div>
   )
 }
