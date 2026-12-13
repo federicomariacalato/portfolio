@@ -34,7 +34,7 @@ Built to practise a small, fast, accessible front end with a strong visual ident
 - Motion for the cursor preview, loaded only on devices that show it
 - Vitest and Testing Library for the tests
 - ESLint for linting
-- Vercel for hosting
+- Vercel for hosting and cookie-free Web Analytics
 
 ## Getting started
 
