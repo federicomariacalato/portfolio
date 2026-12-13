@@ -43,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Requires Node 22.12 or later (Vitest 5 does not run on Node 20). No environment variables are needed: on Vercel the absolute URLs of the preview tags come from the built-in `VERCEL_PROJECT_PRODUCTION_URL` (see `vite.config.ts`).
+Requires Node 22.12 or later (Vitest 5 does not run on Node 20). No environment variables are needed: the absolute URLs of the preview tags use the site's domain, set in `vite.config.ts`.
 
 ```bash
 npm run test

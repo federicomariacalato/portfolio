@@ -4,8 +4,7 @@ import { defineConfig } from 'vitest/config'
 import { metaCondivisione } from './src/lib/metaCondivisione.ts'
 import { precaricaFont } from './src/lib/precaricaFont.ts'
 
-const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL
-const urlSito = dominio ? `https://${dominio}` : ''
+const urlSito = 'https://www.federicomariacalato.com'
 
 export default defineConfig({
   appType: 'mpa',
